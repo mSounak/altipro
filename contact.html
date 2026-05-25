@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AltiPro — Plan an Expedition</title>
+<link rel="stylesheet" href="shared.css" />
+<link rel="stylesheet" href="home.css" />
+<style>
+  body { background: var(--off-white); }
+  .contact-hero {
+    padding: 200px var(--gutter) 80px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .contact-hero-grid {
+    max-width: var(--container);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 80px;
+    align-items: end;
+  }
+  .contact-hero h1 {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: clamp(64px, 9vw, 160px);
+    line-height: 0.9;
+    letter-spacing: -0.025em;
+    text-transform: var(--display-transform);
+  }
+  .contact-hero h1 i {
+    font-style: var(--italic-style);
+    color: var(--emph-color);
+    font-weight: var(--emph-weight);
+  }
+  .contact-hero-side {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--stone);
+    line-height: 1.8;
+    padding-bottom: 16px;
+  }
+  .contact-hero-side strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: 22px;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .contact-body { padding: 100px 0; }
+  .contact-grid {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-info { position: sticky; top: 120px; }
+  .contact-info h2 {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-top: 24px;
+  }
+  .contact-info h2 i { font-style: var(--italic-style); color: var(--emph-color); font-weight: var(--emph-weight); }
+  .contact-info p {
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 440px;
+  }
+  .contact-channels {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--hairline);
+    display: grid;
+    gap: 24px;
+  }
+  .contact-channels dt {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 6px;
+  }
+  .contact-channels dd {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: 28px;
+    letter-spacing: -0.01em;
+  }
+  .contact-channels small {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--stone);
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  .contact-form-wrap {
+    background: var(--paper);
+    border: 1px solid var(--hairline-strong);
+    padding: 48px;
+  }
+  .contact-form-wrap h3 {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: 36px;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .contact-form-wrap .sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 32px;
+  }
+
+  .quote {
+    background: var(--ink);
+    color: var(--off-white);
+    padding: 120px 0;
+    text-align: center;
+  }
+  .quote blockquote {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: clamp(36px, 4.5vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .quote blockquote i { font-style: var(--italic-style); color: var(--emph-color); font-weight: var(--emph-weight); }
+  .quote cite {
+    display: block;
+    margin-top: 40px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--stone-light);
+    font-style: normal;
+  }
+  @media (max-width:1100px) {
+    .contact-hero-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .contact-info { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav is-dark is-solid" id="nav" data-screen-label="Nav">
+  <a class="logo" href="index.html" aria-label="AltiPro Adventures — Home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M4 30 L20 6 L36 30 Z" fill="var(--burgundy)"/><path d="M14 22 L20 12 L26 22 L22.5 26 L20 18 L17.5 26 Z" fill="var(--off-white)"/><path d="M2 34 Q20 40 38 34" stroke="var(--saffron)" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span><span class="logo-wordmark">ALTIPRO<span class="logo-tag">ADVENTURES</span></span></a>
+  <div class="nav-links">
+    <a href="expeditions.html">Expeditions</a>
+    <a href="expedition-everest.html">Everest</a>
+    <a href="index.html#team">Team</a>
+    <a href="index.html#calendar">Departures</a>
+    <a href="contact.html" class="active">Journal</a>
+  </div>
+  <a class="nav-cta" href="#form">
+    Send Inquiry
+    <svg class="arrow" viewBox="0 0 14 10" fill="none"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg>
+  </a>
+</nav>
+
+<!-- ============================ HERO ============================ -->
+<section class="contact-hero" data-screen-label="01 Hero">
+  <div class="contact-hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Plan an expedition</div>
+      <h1 style="margin-top:32px;">From base<br/>to <i>summit</i>,<br/>we plan it.</h1>
+    </div>
+    <div class="contact-hero-side">
+      <strong>Process</strong>
+      <div>01 · Send the form</div>
+      <div>02 · 48-hour reply</div>
+      <div>03 · Phone or Zoom intake</div>
+      <div>04 · Feasibility note</div>
+      <div>05 · Slot offer + deposit</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ BODY ============================ -->
+<section class="contact-body" id="form" data-screen-label="02 Form">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="eyebrow"><span class="dot"></span>Direct lines</div>
+      <h2>The office never <i>auto-routes</i>.<br/>A guide reads every inquiry.</h2>
+      <p>
+        We're a small operation. Inquiries land in Pemba's inbox, then move to whichever guide knows your peak best. Expect a real reply, not a brochure — usually inside 48 hours, faster in shoulder seasons.
+      </p>
+
+      <dl class="contact-channels">
+        <div>
+          <dt>Founder · direct</dt>
+          <dd>pemba@altipro.np</dd>
+          <small>Best for 8000m inquiries</small>
+        </div>
+        <div>
+          <dt>Office</dt>
+          <dd>+977 1 4256 712</dd>
+          <small>09:00–18:00 NPT · Mon–Fri</small>
+        </div>
+        <div>
+          <dt>WhatsApp · 24h</dt>
+          <dd>+977 9851 04 22 18</dd>
+          <small>For active expeditions only</small>
+        </div>
+        <div>
+          <dt>Office</dt>
+          <dd>Thamel, Ward 26</dd>
+          <small>Kathmandu, Nepal · 44600</small>
+        </div>
+      </dl>
+    </div>
+
+    <form class="contact-form-wrap" onsubmit="event.preventDefault(); const b=this.querySelector('button[type=submit]'); b.innerHTML='Sent · we\\'ll reply in 48h <svg class=\\'arrow\\' viewBox=\\'0 0 14 10\\' fill=\\'none\\'><path d=\\'M1 5h12m0 0L9 1m4 4L9 9\\' stroke=\\'currentColor\\' stroke-width=\\'1.4\\'/></svg>'; b.style.background='var(--saffron)'; b.style.color='var(--ink)';">
+      <h3>Expedition inquiry</h3>
+      <div class="sub">All fields required · Verified résumé needed for 8000m peaks</div>
+
+      <div class="inq-form-grid">
+        <div class="field"><label for="cf-name">Full name</label><input id="cf-name" type="text" required /></div>
+        <div class="field"><label for="cf-email">Email</label><input id="cf-email" type="email" required /></div>
+        <div class="field"><label for="cf-country">Country of residence</label><input id="cf-country" type="text" required /></div>
+        <div class="field"><label for="cf-age">Age</label><input id="cf-age" type="number" min="18" max="80" /></div>
+
+        <div class="field"><label for="cf-peak">Peak of interest</label>
+          <select id="cf-peak">
+            <option>Everest — 8,849 m · Spring '26</option>
+            <option>K2 — 8,611 m · Summer '26</option>
+            <option>Kanchenjunga — 8,586 m</option>
+            <option>Lhotse — 8,516 m</option>
+            <option>Makalu — 8,485 m</option>
+            <option>Cho Oyu — 8,188 m</option>
+            <option>Dhaulagiri — 8,167 m</option>
+            <option>Manaslu — 8,163 m</option>
+            <option>Annapurna I — 8,091 m</option>
+            <option>Ama Dablam — 6,812 m</option>
+            <option>Custom / private expedition</option>
+            <option>Unsure · advise me</option>
+          </select>
+        </div>
+        <div class="field"><label for="cf-season">Target window</label>
+          <select id="cf-season">
+            <option>Spring 2026 (Apr–May)</option>
+            <option>Summer 2026 (Jun–Aug)</option>
+            <option>Autumn 2026 (Sep–Oct)</option>
+            <option>Spring 2027</option>
+            <option>Beyond 2027</option>
+          </select>
+        </div>
+
+        <div class="field full"><label for="cf-highest">Highest summit to date</label><input id="cf-highest" type="text" placeholder="e.g. Aconcagua, January 2024, normal route, with Mountain Madness" required /></div>
+        <div class="field full"><label for="cf-resume">Climbing résumé</label><textarea id="cf-resume" rows="5" placeholder="List relevant peaks, dates, routes, and team. Mention any technical training (ice, rock, glacier) and altitude history."></textarea></div>
+        <div class="field full"><label for="cf-notes">Anything else we should know</label><textarea id="cf-notes" rows="3" placeholder="Medical conditions, partners climbing with you, scheduling constraints, etc."></textarea></div>
+      </div>
+      <button type="submit" class="btn btn-primary inq-submit">
+        Send Inquiry
+        <svg class="arrow" viewBox="0 0 14 10" fill="none"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg>
+      </button>
+      <p style="margin-top:16px;font-family:var(--font-mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--stone);text-align:center;">
+        We respond within 48 hours · No marketing follow-ups
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- ============================ QUOTE ============================ -->
+<section class="quote" data-screen-label="03 Quote">
+  <blockquote class="serif">
+    "We'd rather lose a client at the inquiry stage than at <i>7,500 metres</i>. The peak doesn't care about your deposit."
+    <cite>— Pemba Gyalje · Founder · 2019 interview</cite>
+  </blockquote>
+</section>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer" data-screen-label="Footer">
+  <div class="footer-grid">
+    <div>
+      <h3 class="footer-brand">Alti<i>Pro</i>.</h3>
+      <p class="footer-tag">A small, family-run Himalayan operator. Built by climbers, for climbers. Khumbu Valley & Kathmandu, since 2009.</p>
+    </div>
+    <div>
+      <h4>Expeditions</h4>
+      <ul>
+        <li><a href="expedition-everest.html">Everest South Col</a></li>
+        <li><a href="expeditions.html#k2">K2 Abruzzi</a></li>
+        <li><a href="expeditions.html#kanch">Kanchenjunga</a></li>
+        <li><a href="expeditions.html#manaslu">Manaslu</a></li>
+        <li><a href="expeditions.html">Ama Dablam</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="index.html#team">The Team</a></li>
+        <li><a href="index.html#calendar">Departures</a></li>
+        <li><a href="contact.html">Plan a Trip</a></li>
+        <li><a href="#">Safety Standards</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Office</h4>
+      <ul>
+        <li>+977 1 4256 712</li>
+        <li>pemba@altipro.np</li>
+        <li>Thamel, Kathmandu</li>
+        <li>Nepal · NPT</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© AltiPro Adventures · 2026</span>
+    <span>27°59'N · 86°55'E · 5364 m base</span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AltiPro — All 14 Peaks</title>
+<link rel="stylesheet" href="shared.css" />
+<link rel="stylesheet" href="expeditions.css" />
+</head>
+<body>
+
+<nav class="nav is-dark is-solid" id="nav" data-screen-label="Nav">
+  <a class="logo" href="index.html" aria-label="AltiPro Adventures — Home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M4 30 L20 6 L36 30 Z" fill="var(--burgundy)"/><path d="M14 22 L20 12 L26 22 L22.5 26 L20 18 L17.5 26 Z" fill="var(--off-white)"/><path d="M2 34 Q20 40 38 34" stroke="var(--saffron)" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span><span class="logo-wordmark">ALTIPRO<span class="logo-tag">ADVENTURES</span></span></a>
+  <div class="nav-links">
+    <a href="expeditions.html" class="active">Expeditions</a>
+    <a href="expedition-everest.html">Everest</a>
+    <a href="index.html#team">Team</a>
+    <a href="index.html#calendar">Departures</a>
+    <a href="contact.html">Journal</a>
+  </div>
+  <a class="nav-cta" href="contact.html">
+    Plan a Trip
+    <svg class="arrow" viewBox="0 0 14 10" fill="none"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg>
+  </a>
+</nav>
+
+<!-- ============================ HERO ============================ -->
+<section class="exp-hero" data-screen-label="01 Hero">
+  <div class="exp-hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>The Roster · 2026 / 2027</div>
+      <h1 class="serif" style="margin-top:32px;">All fourteen<br/><i>eight-thousanders</i>.</h1>
+    </div>
+    <div class="exp-hero-side">
+      <strong>The 14</strong>
+      <div>Every peak above 8,000 m</div>
+      <div>Climbed by AltiPro guides</div>
+      <div>Open to verified climbers only</div>
+      <div style="margin-top:16px;color:var(--burgundy);">↓ Tap a peak to inspect</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ INTERACTIVE MAP ============================ -->
+<section class="map-section" data-screen-label="02 Map">
+  <div class="map-head">
+    <h2>The <i>arc</i> from Karakoram<br/>to Kanchenjunga.</h2>
+    <div class="legend">
+      <span><svg width="14" height="14" style="vertical-align:middle;margin-right:6px;"><polygon points="7,2 12,12 2,12" fill="var(--saffron)"/></svg>AltiPro Permit</span>
+      <span><svg width="14" height="14" style="vertical-align:middle;margin-right:6px;"><polygon points="7,2 12,12 2,12" fill="rgba(245,241,234,0.5)"/></svg>Future Permit</span>
+    </div>
+  </div>
+
+  <div class="map-stage" id="mapStage">
+    <svg class="map-svg" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid meet">
+      <!-- Contour lines suggesting Himalaya arc -->
+      <path class="map-contour" d="M 0 280 C 200 180, 380 160, 500 240 S 800 360, 1000 410 S 1300 560, 1440 580" />
+      <path class="map-contour" d="M 0 240 C 200 140, 380 110, 500 200 S 800 320, 1000 380 S 1300 530, 1440 540" />
+      <path class="map-contour strong" d="M 0 320 C 200 220, 380 210, 500 290 S 800 410, 1000 460 S 1300 600, 1440 620" />
+      <path class="map-contour" d="M 0 360 C 200 280, 380 270, 500 340 S 800 450, 1000 500 S 1300 640, 1440 660" />
+      <path class="map-contour" d="M 0 400 C 200 340, 380 330, 500 400 S 800 500, 1000 550 S 1300 680, 1440 700" />
+
+      <!-- Country borders (dashed) -->
+      <path class="map-border" d="M 380 0 C 380 100, 470 150, 530 250 S 620 380, 580 500 L 580 720" />
+      <path class="map-border" d="M 920 0 C 940 120, 1000 200, 1070 330 L 1100 400 C 1090 500, 1080 600, 1100 720" />
+      <path class="map-border" d="M 1340 0 C 1330 150, 1380 280, 1420 400 L 1440 480" />
+
+      <!-- Region labels -->
+      <text class="map-label-region" x="80"   y="40">Karakoram · PK</text>
+      <text class="map-label-region" x="700"  y="40">Tibet · CN</text>
+      <text class="map-label-region" x="780"  y="680">Nepal · Himalaya</text>
+      <text class="map-label-region" x="1300" y="680">Sikkim · IN</text>
+
+      <!-- Peaks: positions roughly geographic -->
+      <!-- group: data-id, x, y, flag (AltiPro permit) -->
+      <g class="map-peak is-flag" data-id="nanga"    transform="translate(110, 220)"><circle class="pk-ring" r="14"/><polygon class="pk-triangle" points="0,-12 10,8 -10,8"/><text x="14" y="-2">Nanga Parbat</text><text x="14" y="12" class="alt">8126 m</text></g>
+      <g class="map-peak"         data-id="k2"       transform="translate(255, 105)"><circle class="pk-ring" r="14"/><polygon class="pk-triangle" points="0,-14 11,10 -11,10"/><text x="14" y="-4">K2</text><text x="14" y="10" class="alt">8611 m</text></g>
+      <g class="map-peak"         data-id="broad"    transform="translate(310, 140)"><circle class="pk-ring" r="14"/><polygon class="pk-triangle" points="0,-10 8,6 -8,6"/><text x="12" y="0">Broad Peak</text><text x="12" y="14" class="alt">8051 m</text></g>
+      <g class="map-peak"         data-id="gash1"    transform="translate(360, 175)"><circle class="pk-ring" r="14"/><polygon class="pk-triangle" points="0,-10 8,6 -8,6"/><text x="12" y="0">Gasherbrum I</text><text x="12" y="14" class="alt">8080 m</text></g>
+      <g class="map-peak"         data-id="gash2"    transform="translate(340, 110)"><circle class="pk-ring" r="14"/><polygon class="pk-triangle" points="0,-10 8,6 -8,6"/><text x="12" y="0">Gasherbrum II</text><text x="12" y="14" class="alt">8035 m</text></g>
+
+      <g class="map-peak is-flag" data-id="dhaulagiri" transform="translate(700, 470)"><circle class="pk-ring" r="14"/><polygon class="pk-triangle" points="0,-11 9,8 -9,8"/><text x="-14" y="22" text-anchor="end">Dhaulagiri</text><text x="-14" y="36" class="alt" text-anchor="end">8167 m</text></g>
+      <g class="map-peak is-flag" data-id="annapurna" transform="translate(780, 510)"><circle class="pk-ring" r="14"/><polygon class="pk-triangle" points="0,-11 9,8 -9,8"/><text x="12" y="20">Annapurna I</text><text x="12" y="34" class="alt">8091 m</text></g>
+      <g class="map-peak is-flag" data-id="manaslu"   transform="translate(880, 460)"><circle class="pk-ring" r="14"/><polygon class="pk-triangle" points="0,-12 10,8 -10,8"/><text x="12" y="-2">Manaslu</text><text x="12" y="12" class="alt">8163 m</text></g>
+      <g class="map-peak"         data-id="shisha"    transform="translate(990, 370)"><circle class="pk-ring" r="14"/><polygon class="pk-triangle" points="0,-10 8,6 -8,6"/><text x="12" y="0">Shishapangma</text><text x="12" y="14" class="alt">8027 m</text></g>
+      <g class="map-peak is-flag" data-id="choyu"     transform="translate(1075, 450)"><circle class="pk-ring" r="14"/><polygon class="pk-triangle" points="0,-11 9,8 -9,8"/><text x="-14" y="22" text-anchor="end">Cho Oyu</text><text x="-14" y="36" class="alt" text-anchor="end">8188 m</text></g>
+      <g class="map-peak is-flag" data-id="everest"   transform="translate(1175, 530)"><circle class="pk-ring" r="14"/><polygon class="pk-triangle" points="0,-16 13,12 -13,12"/><text x="16" y="-2" style="font-size:12px;letter-spacing:0.14em;">Everest</text><text x="16" y="14" class="alt">8849 m</text></g>
+      <g class="map-peak is-flag" data-id="lhotse"    transform="translate(1215, 595)"><circle class="pk-ring" r="14"/><polygon class="pk-triangle" points="0,-11 9,8 -9,8"/><text x="12" y="20">Lhotse</text><text x="12" y="34" class="alt">8516 m</text></g>
+      <g class="map-peak is-flag" data-id="makalu"    transform="translate(1265, 520)"><circle class="pk-ring" r="14"/><polygon class="pk-triangle" points="0,-11 9,8 -9,8"/><text x="12" y="0">Makalu</text><text x="12" y="14" class="alt">8485 m</text></g>
+      <g class="map-peak is-flag" data-id="kanch"     transform="translate(1355, 560)"><circle class="pk-ring" r="14"/><polygon class="pk-triangle" points="0,-13 11,9 -11,9"/><text x="-14" y="-2" text-anchor="end">Kanchenjunga</text><text x="-14" y="12" class="alt" text-anchor="end">8586 m</text></g>
+    </svg>
+
+    <!-- Floating detail card -->
+    <div class="map-detail" id="mapDetail">
+      <div class="num-tag" id="mDetIdx">№ 01 / 14 · highest peak on earth</div>
+      <h3 id="mDetName">Everest</h3>
+      <div class="sub" id="mDetSub">Nepal / Tibet · Mahalangur Range</div>
+      <dl>
+        <div><dt>Elevation</dt><dd id="mDetAlt">8,849 m</dd></div>
+        <div><dt>Route</dt><dd id="mDetRoute">South Col</dd></div>
+        <div><dt>Grade</dt><dd id="mDetGrade">D+</dd></div>
+        <div><dt>Duration</dt><dd id="mDetDur">62 days</dd></div>
+        <div><dt>Season</dt><dd id="mDetSeason">April – May</dd></div>
+        <div><dt>From</dt><dd id="mDetPrice">$48,500</dd></div>
+      </dl>
+      <div class="cta">
+        <a id="mDetLink" href="expedition-everest.html" class="btn-link" style="color:var(--saffron);">
+          View Expedition
+          <svg class="arrow" viewBox="0 0 14 10" fill="none"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-foot">
+    <span>Map · 14 peaks · 4 countries · 2,800 km arc</span>
+    <span>Projection · WGS-84 / approx · not for nav</span>
+  </div>
+</section>
+
+<!-- ============================ ROSTER ============================ -->
+<section class="roster" data-screen-label="03 Roster">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>The 14 / by elevation</div>
+        <h2 class="section-title" style="color:var(--ink);margin-top:24px;">Every <i>peak</i> we run.</h2>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--stone);text-align:right;line-height:1.8;">
+        <div>14 of 14 summited</div>
+        <div>5 first-Sherpa-led ascents</div>
+        <div>0 fatalities · 17 seasons</div>
+      </div>
+    </div>
+
+    <div class="roster-table">
+      <div class="roster-row head">
+        <div>№</div><div>Peak</div><div>Elevation</div><div>Country</div><div>Route</div><div>Grade</div><div>Days</div><div>Season</div>
+      </div>
+      <a class="roster-row" href="expedition-everest.html" id="everest">
+        <div>01</div>
+        <div class="nm">Everest<small>Mahalangur · Khumbu</small></div>
+        <div class="alt-cell">8,849 m</div>
+        <div>Nepal / Tibet</div>
+        <div>South Col</div>
+        <div><span class="grade-tag d">D+</span></div>
+        <div>62</div>
+        <div>Apr – May 26<svg class="arrow" viewBox="0 0 14 10" fill="none" style="margin-left:12px;"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      </a>
+      <a class="roster-row" href="#k2" id="k2">
+        <div>02</div>
+        <div class="nm">K2<small>Karakoram · Baltoro</small></div>
+        <div class="alt-cell">8,611 m</div>
+        <div>Pakistan / China</div>
+        <div>Abruzzi Spur</div>
+        <div><span class="grade-tag tdp">TD</span></div>
+        <div>55</div>
+        <div>Jun – Aug 26<svg class="arrow" viewBox="0 0 14 10" fill="none" style="margin-left:12px;"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      </a>
+      <a class="roster-row" href="#" id="kanch">
+        <div>03</div>
+        <div class="nm">Kanchenjunga<small>Eastern Himalaya · Sikkim border</small></div>
+        <div class="alt-cell">8,586 m</div>
+        <div>Nepal / India</div>
+        <div>North Face</div>
+        <div><span class="grade-tag td">TD-</span></div>
+        <div>58</div>
+        <div>Apr – May 26<svg class="arrow" viewBox="0 0 14 10" fill="none" style="margin-left:12px;"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      </a>
+      <a class="roster-row" href="#">
+        <div>04</div>
+        <div class="nm">Lhotse<small>Mahalangur · Khumbu</small></div>
+        <div class="alt-cell">8,516 m</div>
+        <div>Nepal</div>
+        <div>West Face</div>
+        <div><span class="grade-tag d">D+</span></div>
+        <div>52</div>
+        <div>Apr – May 26<svg class="arrow" viewBox="0 0 14 10" fill="none" style="margin-left:12px;"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      </a>
+      <a class="roster-row" href="#">
+        <div>05</div>
+        <div class="nm">Makalu<small>Mahalangur · Sagarmatha</small></div>
+        <div class="alt-cell">8,485 m</div>
+        <div>Nepal</div>
+        <div>NW Ridge</div>
+        <div><span class="grade-tag d">D+</span></div>
+        <div>50</div>
+        <div>Apr – May 26<svg class="arrow" viewBox="0 0 14 10" fill="none" style="margin-left:12px;"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      </a>
+      <a class="roster-row" href="#">
+        <div>06</div>
+        <div class="nm">Cho Oyu<small>Mahalangur · Tibet border</small></div>
+        <div class="alt-cell">8,188 m</div>
+        <div>Nepal / Tibet</div>
+        <div>NW Ridge</div>
+        <div><span class="grade-tag pd">PD+</span></div>
+        <div>38</div>
+        <div>Sep 26<svg class="arrow" viewBox="0 0 14 10" fill="none" style="margin-left:12px;"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      </a>
+      <a class="roster-row" href="#">
+        <div>07</div>
+        <div class="nm">Dhaulagiri I<small>Dhaulagiri Himal · Myagdi</small></div>
+        <div class="alt-cell">8,167 m</div>
+        <div>Nepal</div>
+        <div>NE Ridge</div>
+        <div><span class="grade-tag td">TD-</span></div>
+        <div>50</div>
+        <div>Apr – May 26<svg class="arrow" viewBox="0 0 14 10" fill="none" style="margin-left:12px;"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      </a>
+      <a class="roster-row" href="#manaslu" id="manaslu">
+        <div>08</div>
+        <div class="nm">Manaslu<small>Mansiri · Gorkha</small></div>
+        <div class="alt-cell">8,163 m</div>
+        <div>Nepal</div>
+        <div>NE Face</div>
+        <div><span class="grade-tag td">TD-</span></div>
+        <div>42</div>
+        <div>Sep – Oct 26<svg class="arrow" viewBox="0 0 14 10" fill="none" style="margin-left:12px;"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      </a>
+      <a class="roster-row" href="#">
+        <div>09</div>
+        <div class="nm">Nanga Parbat<small>Western Himalaya · Diamir</small></div>
+        <div class="alt-cell">8,126 m</div>
+        <div>Pakistan</div>
+        <div>Kinshofer</div>
+        <div><span class="grade-tag tdp">TD</span></div>
+        <div>52</div>
+        <div>Jun – Jul 26<svg class="arrow" viewBox="0 0 14 10" fill="none" style="margin-left:12px;"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      </a>
+      <a class="roster-row" href="#">
+        <div>10</div>
+        <div class="nm">Annapurna I<small>Annapurna Massif</small></div>
+        <div class="alt-cell">8,091 m</div>
+        <div>Nepal</div>
+        <div>North Face</div>
+        <div><span class="grade-tag tdp">TD</span></div>
+        <div>54</div>
+        <div>Apr – May 26<svg class="arrow" viewBox="0 0 14 10" fill="none" style="margin-left:12px;"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      </a>
+      <a class="roster-row" href="#">
+        <div>11</div>
+        <div class="nm">Gasherbrum I<small>Karakoram</small></div>
+        <div class="alt-cell">8,080 m</div>
+        <div>Pakistan</div>
+        <div>Japanese Couloir</div>
+        <div><span class="grade-tag tdp">TD</span></div>
+        <div>50</div>
+        <div>Jun – Aug 26<svg class="arrow" viewBox="0 0 14 10" fill="none" style="margin-left:12px;"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      </a>
+      <a class="roster-row" href="#">
+        <div>12</div>
+        <div class="nm">Broad Peak<small>Karakoram · Baltoro</small></div>
+        <div class="alt-cell">8,051 m</div>
+        <div>Pakistan / China</div>
+        <div>West Spur</div>
+        <div><span class="grade-tag d">D+</span></div>
+        <div>50</div>
+        <div>Jun – Aug 26<svg class="arrow" viewBox="0 0 14 10" fill="none" style="margin-left:12px;"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      </a>
+      <a class="roster-row" href="#">
+        <div>13</div>
+        <div class="nm">Gasherbrum II<small>Karakoram</small></div>
+        <div class="alt-cell">8,035 m</div>
+        <div>Pakistan / China</div>
+        <div>SW Ridge</div>
+        <div><span class="grade-tag d">D+</span></div>
+        <div>48</div>
+        <div>Jun – Aug 26<svg class="arrow" viewBox="0 0 14 10" fill="none" style="margin-left:12px;"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      </a>
+      <a class="roster-row" href="#">
+        <div>14</div>
+        <div class="nm">Shishapangma<small>Jugal · Tibet</small></div>
+        <div class="alt-cell">8,027 m</div>
+        <div>Tibet</div>
+        <div>NW Face</div>
+        <div><span class="grade-tag pd">PD+</span></div>
+        <div>40</div>
+        <div>Sep – Oct 26<svg class="arrow" viewBox="0 0 14 10" fill="none" style="margin-left:12px;"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ COMPARE ============================ -->
+<section class="compare" data-screen-label="04 Compare">
+  <div class="container">
+    <div class="eyebrow" style="color:var(--saffron);"><span class="dot" style="background:var(--off-white);"></span>By the numbers</div>
+    <h2 class="serif" style="margin-top:24px;">Sixteen years.<br/>Three hundred <i>summits</i>.</h2>
+    <div class="compare-stats">
+      <div class="compare-stat">
+        <div class="v">312</div>
+        <div class="l">Client summits placed across all 14 peaks</div>
+      </div>
+      <div class="compare-stat">
+        <div class="v"><i>48</i></div>
+        <div class="l">Guides on the AltiPro roster, average of 7× 8000m each</div>
+      </div>
+      <div class="compare-stat">
+        <div class="v">0</div>
+        <div class="l">Client deaths since the day the company opened, 2009</div>
+      </div>
+    </div>
+    <div style="margin-top:48px;">
+      <a href="contact.html" class="btn btn-saffron">
+        Begin an Inquiry
+        <svg class="arrow" viewBox="0 0 14 10" fill="none"><path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-width="1.4"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer" data-screen-label="Footer">
+  <div class="footer-grid">
+    <div>
+      <h3 class="footer-brand">Alti<i>Pro</i>.</h3>
+      <p class="footer-tag">A small, family-run Himalayan operator. Built by climbers, for climbers. Khumbu Valley & Kathmandu, since 2009.</p>
+    </div>
+    <div>
+      <h4>Expeditions</h4>
+      <ul>
+        <li><a href="expedition-everest.html">Everest South Col</a></li>
+        <li><a href="expeditions.html#k2">K2 Abruzzi</a></li>
+        <li><a href="expeditions.html#kanch">Kanchenjunga</a></li>
+        <li><a href="expeditions.html#manaslu">Manaslu</a></li>
+        <li><a href="expeditions.html">Ama Dablam</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="index.html#team">The Team</a></li>
+        <li><a href="index.html#calendar">Departures</a></li>
+        <li><a href="contact.html">Plan a Trip</a></li>
+        <li><a href="#">Safety Standards</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Office</h4>
+      <ul>
+        <li>+977 1 4256 712</li>
+        <li>pemba@altipro.np</li>
+        <li>Thamel, Kathmandu</li>
+        <li>Nepal · NPT</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© AltiPro Adventures · 2026</span>
+    <span>27°59'N · 86°55'E · 5364 m base</span>
+  </div>
+</footer>
+
+<script src="expeditions.js"></script>
+</body>
+</html>
